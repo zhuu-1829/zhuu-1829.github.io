@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微机控制 · 选择题刷题</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="%230b6b5f"/><path d="M7 8h10M7 12h10M7 16h6" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>'>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef0f2;color:#16191c;font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .top{padding:14px 16px 0;max-width:820px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{width:30px;height:30px;flex:0 0 30px;border-radius:6px;background:#0b6b5f;display:flex;align-items:center;justify-content:center}
+  .mark i{display:block;width:14px;height:2px;background:#fff;position:relative}
+  .mark i::before,.mark i::after{content:"";position:absolute;left:0;width:14px;height:2px;background:#fff}
+  .mark i::before{top:-5px}.mark i::after{top:5px}
+  h1{font-size:17px;margin:0;font-weight:700}
+  .sub{margin:1px 0 0;font-size:12.5px;color:#5d666e}
+  .tabs{display:flex;gap:2px;border-bottom:1px solid #d5dade;margin-top:14px}
+  .tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;font-size:14px;color:#5d666e;cursor:pointer;min-height:44px;font-family:inherit}
+  .tabs button.on{color:#0b6b5f;border-bottom-color:#0b6b5f;font-weight:600}
+  main{max-width:820px;margin:0 auto;padding:16px;padding-bottom:40px}
+  .panel{background:#fff;border:1px solid #d5dade;border-radius:6px;padding:16px}
+  .panel+.panel{margin-top:12px}
+  h2{font-size:16px;margin:0 0 8px}
+  p{margin:0 0 10px}
+  .muted{color:#5d666e;font-size:13px}
+  .qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:13px;color:#5d666e}
+  .bar{height:4px;background:#e2e7ea;border-radius:2px;overflow:hidden;margin-bottom:16px}
+  .bar i{display:block;height:100%;background:#0b6b5f;transition:width .18s ease}
+  .qtext{font-size:16px;line-height:1.7;margin:0 0 14px;font-weight:600}
+  .opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:12px 14px;border:1px solid #d5dade;background:#fff;border-radius:5px;margin:0 0 8px;font-size:15px;line-height:1.55;min-height:48px;cursor:pointer;font-family:inherit;color:inherit}
+  .opt:hover:not(:disabled){border-color:#9fb0b8;background:#f7fafb}
+  .opt:disabled{cursor:default}
+  .opt .k{flex:0 0 22px;height:22px;line-height:22px;text-align:center;border:1px solid #c3ccd1;border-radius:3px;font-size:12.5px;font-weight:700;color:#5d666e;margin-top:1px}
+  .opt.right{border-color:#1a7f4b;background:#eef8f1}
+  .opt.right .k{background:#1a7f4b;border-color:#1a7f4b;color:#fff}
+  .opt.wrong{border-color:#b3261e;background:#fdeeec}
+  .opt.wrong .k{background:#b3261e;border-color:#b3261e;color:#fff}
+  .opt:disabled{opacity:1;color:#16191c;background:#fff}
+  .opt.right:disabled{background:#eef8f1}
+  .opt.wrong:disabled{background:#fdeeec}
+  .fb{margin-top:4px;padding:10px 12px;border-radius:5px;font-size:14px;border-left:3px solid}
+  .fb.ok{background:#eef8f1;border-color:#1a7f4b;color:#145c37}
+  .fb.no{background:#fdeeec;border-color:#b3261e;color:#8c1d16}
+  .fb b{font-weight:700}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .btn{font-family:inherit;font-size:15px;padding:11px 18px;border-radius:5px;border:1px solid #0b6b5f;background:#0b6b5f;color:#fff;cursor:pointer;min-height:44px;font-weight:600}
+  .btn:hover{background:#0a5c52}
+  .btn.ghost{background:#fff;color:#0b6b5f}
+  .btn.ghost:hover{background:#eef6f4}
+  .btn.plain{background:#fff;color:#5d666e;border-color:#d5dade;font-weight:400}
+  .btn.plain:hover{background:#f4f6f7}
+  .score{display:flex;align-items:baseline;gap:6px;margin:2px 0 6px}
+  .score .n{font-size:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .score .t{font-size:15px;color:#5d666e}
+  .statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+  .stat{border:1px solid #e2e7ea;border-radius:5px;padding:10px}
+  .stat .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+  .stat .l{font-size:12px;color:#5d666e}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+  th,td{padding:9px 6px;border-bottom:1px solid #e6eaec;text-align:left;vertical-align:top}
+  th{font-weight:600;color:#5d666e;font-size:12.5px;white-space:nowrap}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .empty{padding:26px 6px;text-align:center;color:#5d666e;font-size:14px}
+  .wq{padding:12px 0;border-bottom:1px solid #e6eaec}
+  .wq:last-child{border-bottom:0}
+  .wq .qt{font-weight:600;margin:0 0 6px}
+  .wq .meta{font-size:13px;color:#5d666e}
+  .wq .meta b{color:#1a7f4b;font-weight:700}
+  .wq .meta .win{color:#b3261e}
+  .pill{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;background:#f0f3f5;color:#5d666e;margin-left:4px}
+  .list .row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:5px 0}
+  @media (min-width:760px){
+    body{font-size:15.5px}
+    h1{font-size:19px}
+    main{padding:20px 16px 56px}
+    .panel{padding:20px}
+    .opt{font-size:15.5px}
+    .qtext{font-size:17px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><i></i></span>
+    <div>
+      <h1>微机控制 · 选择题刷题</h1>
+      <p class="sub" id="sub">38 道题 · 顺序与选项每轮重新打乱</p>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-view="quiz" class="on">刷题</button>
+    <button data-view="records">轮次记录</button>
+    <button data-view="wrong">历史错题</button>
+  </nav>
+</header>
+<main id="app"></main>
+
+<script>
+/* ===== 题库：源自《题.docx》，已剔除丢失公式/选项的题目与重复题 ===== */
+const Q = [
+  {q:"在数字PID控制器中，能消除稳态误差的是（　）",o:["比例控制","积分控制","微分控制","采样周期"],a:1},
+  {q:"自动控制系统的各个环节中，哪个是最重要的部分，决定了控制系统的性能和应用范围（　）",o:["控制器","传感器","执行机构","被控对象"],a:0},
+  {q:"下列哪一个不属于计算机过程控制系统（　）",o:["计算机温度控制系统","计算机压力控制系统","计算机流量控制系统","数控机床控制系统"],a:3},
+  {q:"下列哪一个不是接口电路芯片（　）",o:["ADC0809","DAC0832","8255A","2114"],a:3},
+  {q:"当系统超调较大时，以下操作错误的是（　）",o:["减小比例系数Kp","增大比例系数Kp","增大积分时间Ti","增大微分时间Td"],a:1},
+  {q:"下列哪一个信号不是接口电路中的标准信号（　）",o:["0-5V","5-10V","0-10mA","4-20mA"],a:1},
+  {q:"哪一种数字滤波算法的工作原理采用的是RC模拟滤波器（　）",o:["程序判断法","中位值滤波法","算术平均滤波法","一阶惯性滤波法"],a:3},
+  {q:"哪一种数字滤波算法能有效地克服因偶然因素引起的波动（　）",o:["程序判断法","中位值滤波法","算术平均滤波法","一阶惯性滤波法"],a:1},
+  {q:"以下哪一项不是串模干扰的消除方法（　）",o:["采用带屏蔽层的双绞线或同轴电缆做信号引线来连接传感器和转换设备","采用滤波的方法","可对被测信号先进行前置放大，再利用逻辑器件的特性来抑制干扰","光电隔离"],a:3},
+  {q:"采用ADC0809构成过程通道时，ADC0809在其中起（　）作用",o:["模拟量到数字量的转换","数字量到模拟量的转换","模拟量到数字量的转换和采样/保持器","模拟量到数字量的转换和多路开关"],a:2},
+  {q:"闭环控制系统是指（　）",o:["系统中各生产环节首尾相接形成一个环","输出量经反馈环节回到输入端，对控制产生影响","系统的输出量供显示和打印","控制量只与控制算法和给定值相关"],a:1},
+  {q:"关于比例调节，下面的叙述正确的是（　）",o:["比例作用可以消除稳态偏差","比例作用的大小不可调","比例作用偏小，系统将出现超调","比例作用偏大，系统将出现超调和震荡"],a:3},
+  {q:"在PID调节系统中，若想增强积分作用，正确的做法是（　）",o:["减小比例系数Kp","加大积分时间Ti","加大微分时间Td","减小积分时间Ti"],a:3},
+  {q:"计算机监督控制系统（SCC）中，SCC计算机的作用是（　）",o:["接收测量值和管理命令并提供给DDC计算机","按照一定的数学模型计算给定值并提供给DDC计算机","当DDC计算机出现故障时，SCC计算机也无法作用","SCC计算机与控制无关"],a:1},
+  {q:"微型计算机控制系统是自动控制技术和（　）相结合的产物",o:["通信技术","计算机技术","传感器技术","机械技术"],a:1},
+  {q:"计算机控制系统中，计算机能够在工艺要求的时间范围内及时对被控参数进行测量、计算和控制输出，这种方式称为（　）",o:["在线方式","离线方式","实时控制","分时控制"],a:2},
+  {q:"下列不属于计算机控制系统典型形式的是（　）",o:["操作指导控制系统","直接数字控制系统（DDC）","监督控制系统（SCC）","通用计算机办公系统"],a:3},
+  {q:"如果生产过程不和计算机相连，不受计算机直接控制，而是靠人进行联系并作相应操作，这种工作方式称为（　）",o:["在线方式","实时方式","离线方式","联机方式"],a:2},
+  {q:"从控制目标狭义区分，典型工业受控对象可分为过程控制对象及（　）",o:["温度控制对象","运动控制对象","流量控制对象","压力控制对象"],a:1},
+  {q:"工业控制计算机（IPC）的特点不包括（　）",o:["可靠性高","实时性好","环境适应能力强","主要用于日常办公娱乐"],a:3},
+  {q:"目前市场上PC总线类型不包括（　）",o:["ISA总线","PCI总线","USB总线（指内部总线层面）","EISA总线"],a:2},
+  {q:"工业PC的核心部件是（　）",o:["加固型工业机箱","工业电源","ALL-IN-ONE一体化主板","显示器"],a:2},
+  {q:"专门控制电动机运行方式的专用控制器称为（　）",o:["过程控制器","温度控制器","运动控制器","压力控制器"],a:2},
+  {q:"下列关于工控机结构的描述错误的是（　）",o:["包含加固型工业机箱","常采用101标准键盘或触摸式功能键盘","为了散热，通常不配备WatchDog Timer","配备各类输入输出接口模板"],a:2},
+  {q:"在数据信息的输入输出控制方式中，不需要CPU介入，由专用硬件电路控制内存与外设之间数据交换的方式是（　）",o:["查询控制方式","中断控制方式","DMA控制方式","直接控制方式"],a:2},
+  {q:"固态继电器（SSR）在数字量输出通道中主要起到的作用是（　）",o:["信号放大和隔离","滤波和整形","模数转换","多路切换"],a:0},
+  {q:"在模拟量输入通道中，为了避免传输微弱的模拟信号带来干扰与噪声，变送器常将信号转换为（　）的统一信号",o:["0~5V 或 1~5V","0~10mA 或 4~20mA","0~10V 或 0~20mA","-5V~+5V"],a:1},
+  {q:"变送器输出的电流信号需要经过（　）变换，变成电压信号后才能处理",o:["U/I变换","I/U变换","A/D变换","D/A变换"],a:1},
+  {q:"处理旋转编码器输出的脉冲量信号，通常使用（　）",o:["A/D转换器","D/A转换器","可编程计数器（如8253）","固态继电器"],a:2},
+  {q:"在模拟量输出通道中，为了使执行部件得到连续的输出保持信号，通常需要（　）",o:["多路开关","采样保持器","保持器","放大器"],a:2},
+  {q:"常用的A/D转换方式不包括（　）",o:["逐次逼近式","双斜积分式","频压转换式","并行比较式"],a:2},
+  {q:"在PID控制中，能改善系统动态性能、减小超调量、克服振荡的控制作用是（　）",o:["比例项","积分项","微分项","采样项"],a:2},
+  {q:"为了防止积分饱和，常用的改进方法不包括（　）",o:["遇限削弱积分法","积分分离法","不完全微分法","死区控制法"],a:2},
+  {q:"数字PID控制算法中，增量型控制算法与位置型控制算法相比，主要优点是（　）",o:["计算量更大，精度更高","不需要累加，不易产生积分饱和","不会产生稳态误差","更适用于输出带保持器的系统"],a:1},
+  {q:"设计数字控制器的直接设计方法中，广义被控对象包括被控对象和（　）",o:["传感器","执行机构","零阶保持器","A/D转换器"],a:2},
+  {q:"最少拍控制系统设计时，如果被控对象G(z)含有单位圆上或圆外的零点，为了保证闭环系统稳定，应将这些零点作为（　）的零点",o:["数字控制器D(z)","闭环传递函数Φ(z)","误差传递函数Φe(z)","广义对象G(z)"],a:1},
+  {q:"最少拍无波纹系统设计中，为了消除振铃现象，通常找出数字控制器中产生振铃的极点（通常靠近z=-1），并令其（　）",o:["z=0","z=1","z=-1","z=∞"],a:1},
+  {q:"模糊控制系统的核心部分是（　）",o:["传感器","执行机构","模糊控制器","A/D转换器"],a:2}
+];
+const LETTER = "ABCDEFGH";
+
+/* ===== 存储 ===== */
+const LS = "weikong-quiz-v1";
+function loadDB(){
+  try{
+    const d = JSON.parse(localStorage.getItem(LS));
+    if(d && Array.isArray(d.rounds)) return d;
+  }catch(e){}
+  return {rounds:[]};
+}
+function saveDB(){ try{ localStorage.setItem(LS, JSON.stringify(DB)); }catch(e){} }
+let DB = loadDB();
+
+const state = {view:"quiz", round:null};
+
+/* ===== 工具 ===== */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function pct(c,t){ return t ? Math.round(c/t*1000)/10 : 0; }
+function fmtTime(ts){
+  const d = new Date(ts);
+  const p = n=>String(n).padStart(2,"0");
+  return (d.getMonth()+1)+"月"+d.getDate()+"日 "+p(d.getHours())+":"+p(d.getMinutes());
+}
+function overall(){
+  let rounds = DB.rounds.length, total=0, correct=0;
+  DB.rounds.forEach(r=>{ total += r.total; correct += r.correct; });
+  return {rounds,total,correct,acc: pct(correct,total)};
+}
+function wrongMap(){
+  const m = {};
+  DB.rounds.forEach(r=>{
+    (r.wrong||[]).forEach(w=>{
+      if(!m[w.qi]) m[w.qi] = {qi:w.qi, n:0, last:w.chosen};
+      m[w.qi].n++; m[w.qi].last = w.chosen;
+    });
+  });
+  return m;
+}
+
+/* ===== 一轮开始 ===== */
+function startRound(idxs){
+  const pool = shuffle(idxs);
+  state.round = {
+    items: pool.map(qi=>({qi, perm: shuffle(Q[qi].o.map((_,k)=>k))})),
+    pos: 0,
+    log: [],
+    locked: false,
+    done: false
+  };
+  state.view = "quiz";
+  render();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+function finishRound(){
+  const r = state.round;
+  r.done = true;
+  const correct = r.log.filter(x=>x.ok).length;
+  DB.rounds.unshift({
+    ts: Date.now(),
+    total: r.items.length,
+    correct,
+    wrong: r.log.filter(x=>!x.ok).map(x=>({qi:x.qi, chosen:x.chosen}))
+  });
+  if(DB.rounds.length > 200) DB.rounds.length = 200;
+  saveDB();
+  render();
+}
+
+/* ===== 渲染 ===== */
+function render(){
+  document.querySelectorAll("#tabs button").forEach(b=>{
+    b.classList.toggle("on", b.dataset.view === state.view);
+  });
+  const app = document.getElementById("app");
+  if(state.view === "quiz") app.innerHTML = quizHTML();
+  else if(state.view === "records") app.innerHTML = recordsHTML();
+  else app.innerHTML = wrongHTML();
+}
+
+function quizHTML(){
+  const r = state.round;
+  if(!r){
+    const o = overall();
+    return `
+    <section class="panel">
+      <h2>开始一轮</h2>
+      <p>本轮共 ${Q.length} 道题，全部出现一次、不重复；题目顺序与每题的选项顺序都重新随机。</p>
+      <div class="statrow">
+        <div class="stat"><div class="v">${Q.length}</div><div class="l">本轮题量</div></div>
+        <div class="stat"><div class="v">${o.rounds}</div><div class="l">已完成轮次</div></div>
+        <div class="stat"><div class="v">${o.total?o.acc+"%":"—"}</div><div class="l">历史总正确率</div></div>
+      </div>
+      <div class="actions">
+        <button class="btn" data-act="start">开始新一轮</button>
+        <button class="btn ghost" data-act="tab" data-view="wrong">看历史错题</button>
+      </div>
+      <p class="muted" style="margin-top:12px">作答时点选项即判定，答错会直接给出正确答案。</p>
+    </section>`;
+  }
+  if(r.done) return summaryHTML(r);
+
+  const item = r.items[r.pos];
+  const q = Q[item.qi];
+  const chosenDisp = r.locked ? r.log[r.log.length-1].chosen : -1;
+  const correctDisp = item.perm.indexOf(q.a);
+  const last = r.log[r.log.length-1];
+  const opts = item.perm.map((orig, di)=>{
+    let cls = "opt";
+    if(r.locked){
+      if(orig === q.a) cls += " right";
+      else if(orig === chosenDisp) cls += " wrong";
+    }
+    return `<button class="${cls}" data-act="opt" data-i="${di}" ${r.locked?"disabled":""}>
+      <span class="k">${LETTER[di]}</span><span>${esc(q.o[orig])}</span>
+    </button>`;
+  }).join("");
+
+  const fb = r.locked ? (last.ok
+    ? `<div class="fb ok">回答正确</div>`
+    : `<div class="fb no">回答错误　正确答案：<b>${LETTER[correctDisp]}．${esc(q.o[q.a])}</b></div>`) : "";
+
+  const isLastQ = r.pos === r.items.length - 1;
+  return `
+  <section class="panel">
+    <div class="qhead"><span>第 ${r.pos+1} / ${r.items.length} 题</span><span>正确 ${r.log.filter(x=>x.ok).length} 题</span></div>
+    <div class="bar"><i style="width:${(r.pos + (r.locked?1:0))/r.items.length*100}%"></i></div>
+    <p class="qtext">${esc(q.q)}</p>
+    ${opts}
+    ${fb}
+    <div class="actions">
+      ${r.locked ? `<button class="btn" data-act="next">${isLastQ?"查看本轮结果":"下一题"}</button>` : `<span class="muted">选择一个选项作答</span>`}
+      <button class="btn plain" data-act="quit">结束本轮</button>
+    </div>
+  </section>`;
+}
+
+function summaryHTML(r){
+  const correct = r.log.filter(x=>x.ok).length;
+  const total = r.items.length;
+  const acc = pct(correct,total);
+  const wrongs = r.log.filter(x=>!x.ok);
+  const list = wrongs.length ? wrongs.map(w=>{
+    const q = Q[w.qi];
+    return `<div class="wq">
+      <p class="qt">${esc(q.q)}</p>
+      <p class="meta">正确答案：<b>${LETTER[q.a]}．${esc(q.o[q.a])}</b>　你的选择：<span class="win">${LETTER[w.chosen]}．${esc(q.o[w.chosen])}</span></p>
+    </div>`;
+  }).join("") : `<div class="empty">本轮全对，没有错题。</div>`;
+
+  return `
+  <section class="panel">
+    <h2>本轮结果</h2>
+    <div class="score"><span class="n">${correct}</span><span class="t">/ ${total} 题正确　正确率 ${acc}%</span></div>
+    <div class="actions">
+      <button class="btn" data-act="start">再来一轮</button>
+      <button class="btn ghost" data-act="tab" data-view="records">看轮次记录</button>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>本轮错题（${wrongs.length}）</h2>
+    ${list}
+  </section>`;
+}
+
+function recordsHTML(){
+  const o = overall();
+  const rows = DB.rounds.map((r,i)=>`
+    <tr>
+      <td>第 ${DB.rounds.length-i} 轮</td>
+      <td>${fmtTime(r.ts)}</td>
+      <td class="num">${r.correct}/${r.total}</td>
+      <td class="num"><b>${pct(r.correct,r.total)}%</b></td>
+    </tr>`).join("");
+
+  return `
+  <section class="panel">
+    <h2>总览</h2>
+    <div class="statrow">
+      <div class="stat"><div class="v">${o.rounds}</div><div class="l">完成轮次</div></div>
+      <div class="stat"><div class="v">${o.correct}/${o.total}</div><div class="l">累计正确</div></div>
+      <div class="stat"><div class="v">${o.total?o.acc+"%":"—"}</div><div class="l">总正确率</div></div>
+    </div>
+    <p class="muted">记录只保存在本机浏览器中，换浏览器或清理缓存会丢失。</p>
+  </section>
+  <section class="panel">
+    <h2>每轮正确率</h2>
+    ${DB.rounds.length ? `
+    <table>
+      <colgroup><col style="width:26%"><col style="width:36%"><col style="width:22%"><col style="width:16%"></colgroup>
+      <thead><tr><th>轮次</th><th>时间</th><th class="num">正确</th><th class="num">正确率</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>` : `<div class="empty">还没有完成过一轮，去刷一轮吧。</div>`}
+    ${DB.rounds.length ? `<div class="actions"><button class="btn plain" data-act="clear">清空全部记录</button></div>` : ""}
+  </section>`;
+}
+
+function wrongHTML(){
+  const m = wrongMap();
+  const keys = Object.keys(m).map(k=>m[k]).sort((a,b)=>b.n-a.n);
+  const body = keys.length ? keys.map(w=>{
+    const q = Q[w.qi];
+    return `<div class="wq">
+      <p class="qt">${esc(q.q)}<span class="pill">错 ${w.n} 次</span></p>
+      <p class="meta">正确答案：<b>${LETTER[q.a]}．${esc(q.o[q.a])}</b>　最近一次选：<span class="win">${LETTER[w.last]}．${esc(q.o[w.last])}</span></p>
+    </div>`;
+  }).join("") : `<div class="empty">还没有错题记录。答错过的题会自动收进这里。</div>`;
+
+  return `
+  <section class="panel">
+    <h2>历史错题（${keys.length} 题）</h2>
+    ${keys.length ? `<div class="actions" style="margin-top:0;margin-bottom:6px"><button class="btn" data-act="wronground">用这些错题开一轮</button></div>` : ""}
+    ${body}
+  </section>`;
+}
+
+/* ===== 交互 ===== */
+document.getElementById("tabs").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-view]");
+  if(!b) return;
+  state.view = b.dataset.view;
+  render();
+});
+
+document.getElementById("app").addEventListener("click", e=>{
+  const el = e.target.closest("[data-act]");
+  if(!el) return;
+  const act = el.dataset.act;
+
+  if(act === "tab"){ state.view = el.dataset.view; render(); return; }
+
+  if(act === "start"){
+    startRound(Q.map((_,i)=>i));
+    return;
+  }
+
+  if(act === "wronground"){
+    const notes = Object.keys(wrongMap()).map(Number);
+    if(!notes.length){ alert("目前没有错题。"); return; }
+    startRound(notes);
+    return;
+  }
+
+  if(act === "clear"){
+    if(confirm("确定清空所有轮次记录和历史错题吗？")){
+      DB = {rounds:[]}; saveDB(); render();
+    }
+    return;
+  }
+
+  const r = state.round;
+  if(!r) return;
+
+  if(act === "opt" && !r.locked && !r.done){
+    const di = Number(el.dataset.i);
+    const item = r.items[r.pos];
+    const chosen = item.perm[di];
+    r.log.push({qi:item.qi, chosen, ok: chosen === Q[item.qi].a});
+    r.locked = true;
+    render();
+    return;
+  }
+
+  if(act === "next" && r.locked){
+    if(r.pos === r.items.length - 1){ finishRound(); }
+    else { r.pos++; r.locked = false; render(); window.scrollTo({top:0,behavior:"instant"}); }
+    return;
+  }
+
+  if(act === "quit"){
+    if(confirm("结束本轮？已作答的部分会按当前成绩计入记录。")){
+      if(r.log.length) finishRound();
+      else { state.round = null; render(); }
+    }
+    return;
+  }
+});
+
+document.addEventListener("keydown", e=>{
+  const r = state.round;
+  if(state.view !== "quiz" || !r || r.done) return;
+  if(e.key === "Enter" || e.key === " "){
+    if(r.locked){ e.preventDefault(); document.querySelector('[data-act="next"]')?.click(); }
+    return;
+  }
+  const k = e.key.toUpperCase();
+  const n = Number(e.key);
+  if(!r.locked){
+    let idx = -1;
+    if("ABCD".includes(k) && k.length===1) idx = "ABCD".indexOf(k);
+    else if(n>=1 && n<=4) idx = n-1;
+    if(idx >= 0 && idx < r.items[r.pos].perm.length){
+      document.querySelector(`[data-act="opt"][data-i="${idx}"]`)?.click();
+    }
+  }
+});
+
+render();
+</script>
+</body>
+</html>
